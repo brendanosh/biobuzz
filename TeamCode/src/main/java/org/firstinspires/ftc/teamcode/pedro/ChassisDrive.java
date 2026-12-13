@@ -27,7 +27,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.pedro;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -54,7 +54,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *
  * 1) Axial:    Driving forward and backward               Left-joystick Forward/Backward
  * 2) Lateral:  Strafing right and left                     Left-joystick Right and Left
- * 3) Yaw:      Rotating Clockwise and counter clockwise    Right-joystick Right and Left
+ * 3) Yaw:      Rotating Clockwise and counterclockwise    Right-joystick Right and Left
  *
  * This code is written assuming that the right-side motors need to be reversed for the robot to drive forward.
  * When you first test your robot, if it moves backward when you push the left stick forward, then you must flip
@@ -74,7 +74,7 @@ public class ChassisDrive extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
     private DcMotor shootWheel = null;
-    private CRServo intakeServo = null;
+    private DcMotor intake = null;
     private CRServo ferrisServo = null;
     private Servo jabbarServo = null;
 
@@ -109,7 +109,7 @@ public class ChassisDrive extends LinearOpMode {
 
     public void runMovement(){
         double max;
-        double driveSpeed = 0.8f;
+        double driveSpeed = 0.75f;
 
 
         // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.
@@ -153,7 +153,7 @@ public class ChassisDrive extends LinearOpMode {
 
         double shooterSpeed = 0.74f;
         double shooterPower = 0f;
-        double intakeSpeed = -0.5f;
+        double intakeSpeed = 0.8f;
         double intakePower = 0f;
         double ferrisSpeed = 0.25f;
         double ferrisPower = 0f;
@@ -168,7 +168,7 @@ public class ChassisDrive extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right");
         shootWheel = hardwareMap.get(DcMotor.class, "shooter");
-        intakeServo = hardwareMap.get(CRServo.class, "intake");
+        intake = hardwareMap.get(DcMotor.class, "intake");
         ferrisServo = hardwareMap.get(CRServo.class, "ferris");
         jabbarServo = hardwareMap.get(Servo.class, "jabbar");
 
@@ -248,7 +248,7 @@ public class ChassisDrive extends LinearOpMode {
 
             // set motor and servo powers
             shootWheel.setPower(shooterPower);
-            intakeServo.setPower(intakePower);
+            intake.setPower(intakePower);
             ferrisServo.setPower(ferrisPower);
 
             // Show the elapsed game time and wheel power.
@@ -265,8 +265,6 @@ public class ChassisDrive extends LinearOpMode {
             previous_dpadDown = current_dpadDown;
             previous_a = current_a;
             previous_b = current_b;
-
-
         }
     }
 }
